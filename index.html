@@ -1,0 +1,706 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Car Insurance Offers History</title>
+  <style>
+    :root {
+      --bg: #05070d;
+      --panel: #ffffff;
+      --ink: #101421;
+      --muted: #677085;
+      --line: rgba(255, 255, 255, 0.24);
+      --accent: #37d6a3;
+      --accent-2: #68a7ff;
+      --warning: #ffcf5a;
+      --danger: #ff6b7a;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      overflow: hidden;
+      color: #fff;
+      background:
+        linear-gradient(rgba(2, 4, 10, 0.2), rgba(2, 4, 10, 0.28)),
+        url("assets/space-time-machine-background.png") center center / cover no-repeat fixed,
+        #05070d;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at center, rgba(255,255,255,0.16), transparent 24%),
+        radial-gradient(circle at center, transparent 45%, rgba(0,0,0,0.2) 100%);
+      opacity: 0.9;
+    }
+
+    .app {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 190px;
+      height: 100vh;
+      padding: 44px 48px 76px 38px;
+      gap: 74px;
+    }
+
+    .stage {
+      position: relative;
+      min-width: 0;
+      perspective: 1300px;
+      display: grid;
+      place-items: center;
+    }
+
+    .stack {
+      position: relative;
+      width: min(620px, calc(100vw - 470px));
+      height: min(740px, 80vh);
+      transform-style: preserve-3d;
+    }
+
+    .version-card {
+      position: absolute;
+      left: 50%;
+      bottom: 2%;
+      width: min(430px, calc(100vw - 500px));
+      height: min(700px, 74vh);
+      border-radius: 10px;
+      overflow: hidden;
+      background: rgba(10, 14, 24, 0.35);
+      box-shadow:
+        0 34px 90px rgba(0, 0, 0, 0.62),
+        0 -10px 32px rgba(255,255,255,0.08),
+        0 0 0 1px rgba(255,255,255,0.22);
+      transform-origin: 50% 0;
+      transition: transform 520ms cubic-bezier(.22,.8,.22,1), opacity 520ms ease, filter 520ms ease;
+      will-change: transform, opacity, filter;
+    }
+
+    .version-image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      background: transparent;
+      image-rendering: auto;
+    }
+
+    .browser-bar {
+      display: grid;
+      grid-template-columns: 84px 1fr 120px;
+      align-items: center;
+      gap: 12px;
+      height: 34px;
+      padding: 0 12px;
+      background: linear-gradient(#f6f8fb, #e8ecf3);
+      border-bottom: 1px solid #d4dae5;
+      font-size: 11px;
+      color: #6a7281;
+    }
+
+    .lights {
+      display: flex;
+      gap: 7px;
+    }
+
+    .lights span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .red { background: #ff5f57; }
+    .yellow { background: #febc2e; }
+    .green { background: #28c840; }
+
+    .address {
+      height: 18px;
+      border-radius: 5px;
+      background: #fff;
+      border: 1px solid #ccd3df;
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      color: #7c8595;
+    }
+
+    .page {
+      height: calc(100% - 34px);
+      overflow: hidden;
+      background: #fff;
+    }
+
+    .nav {
+      height: 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 34px;
+      border-bottom: 1px solid #edf0f5;
+      font-size: 12px;
+      color: #5c6577;
+    }
+
+    .logo {
+      font-weight: 800;
+      color: #121827;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 24px;
+      padding: 34px;
+      min-height: 214px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      width: fit-content;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(55, 214, 163, 0.13);
+      color: #087955;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4vw, 46px);
+      line-height: 0.98;
+      letter-spacing: -0.02em;
+    }
+
+    .copy {
+      margin: 0 0 20px;
+      color: #606b7d;
+      font-size: 15px;
+      line-height: 1.45;
+      max-width: 500px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 0;
+      border-radius: 6px;
+      padding: 11px 15px;
+      font-weight: 800;
+      font-size: 13px;
+      background: var(--ink);
+      color: #fff;
+    }
+
+    .btn.secondary {
+      background: #eef3f8;
+      color: #1b2433;
+    }
+
+    .quote-box {
+      border-radius: 8px;
+      padding: 20px;
+      background: linear-gradient(135deg, #f7fbff, #edf7f3);
+      border: 1px solid #dfe9ef;
+      align-self: start;
+    }
+
+    .quote-box strong {
+      display: block;
+      font-size: 34px;
+      letter-spacing: -0.03em;
+      margin: 6px 0;
+    }
+
+    .quote-box small {
+      color: #667085;
+      line-height: 1.35;
+      display: block;
+    }
+
+    .sections {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding: 0 34px 28px;
+    }
+
+    .tile {
+      min-height: 112px;
+      border: 1px solid #e5e9f0;
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .tile .icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: #ecf6ff;
+      display: grid;
+      place-items: center;
+      color: #2878d8;
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .tile h3 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .tile p {
+      margin: 0;
+      color: #687386;
+      font-size: 12px;
+      line-height: 1.42;
+    }
+
+    .offer-band {
+      margin: 0 34px;
+      min-height: 78px;
+      border-radius: 8px;
+      background: #111827;
+      color: #fff;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 22px;
+    }
+
+    .offer-band h2 {
+      margin: 0 0 4px;
+      font-size: 18px;
+    }
+
+    .offer-band p {
+      margin: 0;
+      color: #b8c2d4;
+      font-size: 12px;
+    }
+
+    .theme-blue .eyebrow { background: rgba(104,167,255,.15); color: #245ca8; }
+    .theme-blue .quote-box { background: linear-gradient(135deg, #f2f7ff, #eef6ff); }
+    .theme-blue .btn { background: #2563eb; }
+    .theme-coral .eyebrow { background: rgba(255,107,122,.14); color: #b42345; }
+    .theme-coral .quote-box { background: linear-gradient(135deg, #fff6f3, #fff0f3); }
+    .theme-coral .btn { background: #e54863; }
+    .theme-gold .eyebrow { background: rgba(255,207,90,.22); color: #8a5a00; }
+    .theme-gold .quote-box { background: linear-gradient(135deg, #fffaf0, #f4fbff); }
+    .theme-gold .btn { background: #1f2937; }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      align-items: center;
+      justify-items: center;
+      padding: 32px 0 42px;
+    }
+
+    .track {
+      position: relative;
+      height: min(560px, 68vh);
+      width: 150px;
+      display: flex;
+      align-items: stretch;
+      justify-content: flex-end;
+      padding-right: 8px;
+    }
+
+    .track::before {
+      content: "";
+      position: absolute;
+      inset-block: 18px;
+      right: 4px;
+      width: 14px;
+      opacity: 0.48;
+      background:
+        repeating-linear-gradient(
+          to bottom,
+          rgba(255,255,255,0.82) 0 2px,
+          transparent 2px 32px
+        );
+      mask-image: linear-gradient(transparent, #000 10%, #000 90%, transparent);
+    }
+
+    .time-labels {
+      position: absolute;
+      inset: 0 0 0 auto;
+      width: 150px;
+      display: flex;
+      flex-direction: column-reverse;
+      justify-content: space-between;
+      align-items: stretch;
+      z-index: 2;
+    }
+
+    .time-button {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: rgba(255,255,255,0.7);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 30px;
+      align-items: center;
+      gap: 10px;
+      padding: 0;
+      font: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: right;
+      white-space: nowrap;
+      cursor: pointer;
+      opacity: 1;
+      transition: color 180ms ease, font-size 180ms ease, transform 180ms ease;
+    }
+
+    .time-button::after {
+      content: "";
+      width: 30px;
+      height: 2px;
+      background: currentColor;
+      justify-self: end;
+      opacity: 0.9;
+    }
+
+    .time-button.active {
+      color: #fff;
+      font-size: 14px;
+      transform: translateX(-2px);
+    }
+
+    .time-button:focus-visible {
+      outline: 2px solid rgba(255,255,255,0.9);
+      outline-offset: 6px;
+    }
+
+    .time-arrows {
+      position: fixed;
+      right: 68px;
+      bottom: 58px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .arrow-control {
+      appearance: none;
+      border: 1px solid rgba(255,255,255,0.34);
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 8px;
+      background: rgba(3, 7, 14, 0.48);
+      color: rgba(255,255,255,0.88);
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.36);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      transition: background 180ms ease, border-color 180ms ease, color 180ms ease, opacity 180ms ease, transform 180ms ease;
+    }
+
+    .arrow-control:hover:not(:disabled),
+    .arrow-control:focus-visible {
+      background: rgba(255,255,255,0.16);
+      border-color: rgba(255,255,255,0.76);
+      color: #fff;
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .arrow-control:disabled {
+      cursor: default;
+      opacity: 0.38;
+    }
+
+    .arrow-object {
+      position: relative;
+      display: block;
+      width: 16px;
+      height: 16px;
+    }
+
+    .arrow-object::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border-left: 3px solid currentColor;
+      border-top: 3px solid currentColor;
+      transform: rotate(45deg);
+    }
+
+    .arrow-control.forward .arrow-object::before {
+      transform: rotate(225deg);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .bottom-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 18px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,.17), transparent);
+      border-top: 1px solid rgba(255,255,255,.16);
+      border-bottom: 1px solid rgba(255,255,255,.16);
+      font-size: 14px;
+      font-weight: 800;
+      text-shadow: 0 1px 10px rgba(0,0,0,.7);
+    }
+
+    @media (max-width: 850px) {
+      body {
+        overflow: auto;
+      }
+
+      .app {
+        height: auto;
+        min-height: 100vh;
+        grid-template-columns: 1fr;
+        padding: 24px 136px 92px 14px;
+      }
+
+      .stack {
+        width: 100%;
+        height: 560px;
+      }
+
+      .version-card {
+        width: min(100%, 620px);
+        height: 470px;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+
+      .quote-box {
+        display: none;
+      }
+
+      .sections {
+        grid-template-columns: 1fr;
+        padding: 0 24px 24px;
+      }
+
+      .offer-band {
+        margin: 0 24px;
+        grid-template-columns: 1fr;
+      }
+
+      .timeline {
+        position: fixed;
+        right: 6px;
+        top: 0;
+        bottom: 54px;
+        padding: 0;
+        pointer-events: none;
+      }
+
+      .track {
+        height: 420px;
+        pointer-events: auto;
+        width: 126px;
+      }
+
+      .time-labels {
+        width: 126px;
+      }
+
+      .time-button {
+        grid-template-columns: minmax(0, 1fr) 26px;
+        font-size: 11px;
+      }
+
+      .time-button.active {
+        font-size: 12px;
+      }
+
+      .time-arrows {
+        right: 44px;
+        bottom: 58px;
+      }
+
+      .arrow-control {
+        width: 34px;
+        height: 34px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="app" aria-label="Car insurance offers history viewer">
+    <section class="stage">
+      <div class="stack" id="stack"></div>
+    </section>
+
+    <aside class="timeline" aria-label="Version timeline">
+      <div class="track">
+        <div class="time-labels" id="timeLabels"></div>
+      </div>
+    </aside>
+    <div class="time-arrows" aria-label="Navigate versions">
+      <button class="arrow-control backward" id="olderVersion" type="button" aria-label="Go backward to an older version">
+        <span class="arrow-object" aria-hidden="true"></span>
+        <span class="sr-only">Older version</span>
+      </button>
+      <button class="arrow-control forward" id="newerVersion" type="button" aria-label="Go forward to a newer version">
+        <span class="arrow-object" aria-hidden="true"></span>
+        <span class="sr-only">Newer version</span>
+      </button>
+    </div>
+  </main>
+
+  <div class="bottom-bar" id="bottomBar"></div>
+
+  <script>
+    const versions = [
+      { date: "June 2026", image: "assets/timeline-images/june-2026.png" },
+      { date: "Jan 2026", image: "assets/timeline-images/jan-2026.png" },
+      { date: "September 2025", image: "assets/timeline-images/september-2025.png" },
+      { date: "October 2024", image: "assets/timeline-images/october-2024.png" },
+      { date: "Jan 2024", image: "assets/timeline-images/jan-2024.png" },
+      { date: "June 2023", image: "assets/timeline-images/june-2023.png" },
+      { date: "May 2021", image: "assets/timeline-images/may-2021.png" },
+      { date: "December 2020", image: "assets/timeline-images/december-2020.png" }
+    ];
+
+    const stack = document.getElementById("stack");
+    const timeLabels = document.getElementById("timeLabels");
+    const bottomBar = document.getElementById("bottomBar");
+    const olderVersion = document.getElementById("olderVersion");
+    const newerVersion = document.getElementById("newerVersion");
+    let activeIndex = 0;
+
+    function browserCard(version, index) {
+      const card = document.createElement("div");
+      card.className = "version-card";
+      card.dataset.index = index;
+      card.innerHTML = `
+        <img class="version-image" src="${version.image}" alt="${version.date} Car insurance Offers page" />
+      `;
+      return card;
+    }
+
+    versions.forEach((version, index) => {
+      stack.appendChild(browserCard(version, index));
+
+      const button = document.createElement("button");
+      button.className = "time-button";
+      button.type = "button";
+      button.textContent = version.date;
+      button.setAttribute("aria-label", `Show ${version.date}`);
+      button.addEventListener("click", () => setActive(index));
+      timeLabels.appendChild(button);
+    });
+
+    const cards = [...document.querySelectorAll(".version-card")];
+    const timeButtons = [...document.querySelectorAll(".time-button")];
+
+    function setActive(index) {
+      const active = Math.max(0, Math.min(versions.length - 1, Number(index)));
+      activeIndex = active;
+
+      cards.forEach((card, i) => {
+        const delta = i - active;
+        const older = i > active;
+        const historyGap = 16;
+        let transform;
+        let opacity;
+        let blur;
+        let z;
+
+        if (i === active) {
+          transform = "translateX(-50%) translateY(0) scale(1)";
+          opacity = 1;
+          blur = 0;
+          z = 80;
+        } else if (older) {
+          const depth = Math.min(delta, 5);
+          transform = `translateX(-50%) translateY(${-historyGap * depth}px) scale(${1 - depth * 0.035})`;
+          opacity = Math.max(0.36, 0.78 - depth * 0.075);
+          blur = Math.min(1.8, depth * 0.18);
+          z = 80 - depth;
+        } else {
+          const depth = Math.min(active - i, 5);
+          transform = `translateX(-50%) translateY(${historyGap * depth}px) scale(${0.94 - depth * 0.035})`;
+          opacity = 0.12;
+          blur = 3.2;
+          z = 5 - depth;
+        }
+
+        card.style.transform = transform;
+        card.style.opacity = opacity;
+        card.style.filter = i === active ? "none" : `blur(${blur}px) saturate(${older ? 1 : 0.45})`;
+        card.style.zIndex = z;
+        card.style.pointerEvents = i === active ? "auto" : "none";
+      });
+
+      timeButtons.forEach((button, i) => {
+        button.classList.toggle("active", i === active);
+        button.setAttribute("aria-current", i === active ? "true" : "false");
+      });
+      olderVersion.disabled = active === versions.length - 1;
+      newerVersion.disabled = active === 0;
+      bottomBar.textContent = versions[active].date;
+    }
+
+    olderVersion.addEventListener("click", () => setActive(activeIndex + 1));
+    newerVersion.addEventListener("click", () => setActive(activeIndex - 1));
+
+    window.addEventListener("keydown", event => {
+      if (event.key === "ArrowUp") {
+        event.preventDefault();
+        setActive(activeIndex + 1);
+      }
+
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setActive(activeIndex - 1);
+      }
+    });
+
+    setActive(0);
+  </script>
+</body>
+</html>
